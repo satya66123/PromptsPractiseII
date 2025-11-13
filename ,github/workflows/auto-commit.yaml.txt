@@ -1,0 +1,16 @@
+name: Daily Auto Commit
+on:
+  schedule:
+    - cron: '45 17 * 11 4-6'   # 17:45 UTC → 23:15 IST (Thu–Sat)
+  workflow_dispatch:
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "Satya Nani"
+          git config user.email "your-email@example.com"
+          git add .
+          git commit -m "Auto-commit: Daily prompt uploads $(date)"
+          git push
